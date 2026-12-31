@@ -168,9 +168,7 @@
     background:radial-gradient(ellipse at 50% 30%,#3a1040 0%,#1a0b28 55%,#0b0716 100%);
     transition:opacity .6s;}
   .letter-overlay.gone{opacity:0;pointer-events:none;}
-  .envelope{position:relative;width:min(76vw,300px);height:min(52vw,205px);cursor:pointer;
-    animation:envFloat 2.6s ease-in-out infinite;}
-  @keyframes envFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  .envelope{position:relative;width:min(76vw,300px);height:min(52vw,205px);cursor:pointer;}
   .env-back{position:absolute;inset:0;background:linear-gradient(180deg,#d43d5a,#b91d3a);border-radius:10px;
     box-shadow:0 14px 40px rgba(0,0,0,.45);}
   .env-front{position:absolute;inset:0;border-radius:10px;overflow:hidden;
@@ -183,8 +181,7 @@
   .env-seal{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);font-size:34px;z-index:4;
     filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));}
   .env-hint{position:absolute;top:112%;left:50%;transform:translateX(-50%);white-space:nowrap;
-    color:#ffe9a8;font-size:14px;letter-spacing:3px;animation:hintPulse 1.6s ease-in-out infinite;}
-  @keyframes hintPulse{0%,100%{opacity:.5;}50%{opacity:1;}}
+    color:#ffe9a8;font-size:14px;letter-spacing:3px;}
   .envelope.open{animation:envOut .55s forwards;}
   .envelope.open .env-flap{transform:rotateX(178deg);}
   @keyframes envOut{to{transform:translateY(34px) scale(.86);opacity:0;}}
