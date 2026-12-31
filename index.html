@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b1030">
 <meta name="description" content="元旦快乐 2027 —— 烟花、倒计时、新年许愿">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%86%3C/text%3E%3C/svg%3E">
@@ -18,15 +18,33 @@
   }
   #sky{position:fixed;inset:0;z-index:0;pointer-events:none;}
 
-  /* 灯笼 */
-  .lantern{position:fixed;top:-16px;width:58px;height:76px;z-index:5;transform-origin:top center;}
-  .lantern.left{left:4%;}
-  .lantern.right{right:4%;}
-  .lantern .cap{height:8px;background:linear-gradient(#ffe08a,#d4a017);border-radius:4px;margin:0 8px;}
-  .lantern .body{width:100%;height:100%;background:radial-gradient(circle at 34% 28%,#ff9a6a,#e63946 58%,#a9122c);border-radius:50%;box-shadow:0 0 26px rgba(255,96,70,.55),inset 0 -10px 20px rgba(0,0,0,.28);position:relative;}
-  .lantern .body::after{content:"福";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;color:#ffe9a8;font-weight:700;}
-  .lantern .tassel{width:2px;height:34px;margin:0 auto;background:linear-gradient(#f7c948,#d4a017);position:relative;}
-  .lantern .tassel::after{content:"";position:absolute;top:32px;left:-5px;width:12px;height:14px;background:#e63946;border-radius:0 0 8px 8px;box-shadow:0 2px 4px rgba(0,0,0,.25);}
+  /* 灯笼（精致版·静态） */
+  .lantern{position:fixed;top:0;width:64px;height:118px;z-index:5;pointer-events:none;}
+  .lantern.left{left:3.5%;}
+  .lantern.right{right:3.5%;top:8px;transform:scale(.86);transform-origin:top right;}
+  .lantern::before{content:"";position:absolute;top:0;left:50%;width:2px;height:18px;
+    background:linear-gradient(180deg,rgba(247,201,72,0),#f7c948 40%,#b8860b);}
+  .lantern .cap{position:relative;height:9px;margin:18px 7px 0;border-radius:3px;
+    background:linear-gradient(180deg,#fff0c0,#ffd166 40%,#c8960f 90%,#8a6407);
+    box-shadow:0 2px 5px rgba(0,0,0,.4);}
+  .lantern .body{position:relative;width:100%;height:72px;margin-top:-1px;border-radius:50% / 46%;
+    background:
+      radial-gradient(circle at 34% 26%,rgba(255,228,180,.95),rgba(255,154,106,.85) 24%,rgba(230,57,70,.96) 54%,rgba(150,16,38,.98) 100%);
+    box-shadow:0 0 32px rgba(255,96,70,.55),0 10px 28px rgba(0,0,0,.45),
+      inset 0 -16px 26px rgba(0,0,0,.34),inset 0 10px 16px rgba(255,226,190,.3);
+    overflow:hidden;}
+  .lantern .body::before{content:"";position:absolute;inset:0;border-radius:inherit;
+    background:repeating-linear-gradient(90deg,transparent 0 12px,rgba(110,8,22,.38) 12px 14px);}
+  .lantern .body::after{content:"福";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:"STKaiti","KaiTi","楷体","PingFang SC",serif;font-size:30px;font-weight:900;color:#ffe9a8;
+    text-shadow:0 2px 5px rgba(80,0,10,.6),0 0 14px rgba(255,220,150,.55);}
+  .lantern::after{content:"";position:absolute;top:98px;left:8px;right:8px;height:7px;border-radius:3px;
+    background:linear-gradient(180deg,#ffd166,#c8960f);box-shadow:0 2px 5px rgba(0,0,0,.4);}
+  .lantern .tassel{position:relative;width:2px;height:22px;margin:0 auto;
+    background:linear-gradient(#f7c948,#b8860b);}
+  .lantern .tassel::after{content:"";position:absolute;top:20px;left:-6px;width:14px;height:20px;
+    background:linear-gradient(180deg,#e63946,#a9122c);border-radius:0 0 7px 7px;
+    box-shadow:0 3px 6px rgba(0,0,0,.4);}
 
   main{position:relative;z-index:4;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 18px 40px;}
   .kicker{font-size:14px;letter-spacing:6px;color:#c9d2ff;opacity:.9;margin-bottom:10px;}
@@ -42,17 +60,19 @@
     -webkit-background-clip:text;background-clip:text;color:transparent;
     margin:6px 0 2px;letter-spacing:4px;
   }
-  .greet{font-size:clamp(15px,3.6vw,19px);color:#f4e9d2;min-height:1.6em;transition:opacity .4s;margin:10px 0 4px;}
+  .greet{font-size:clamp(15px,3.6vw,19px);color:#f4e9d2;min-height:1.6em;margin:10px 0 4px;}
+  .orn{color:#ffd166;letter-spacing:16px;font-size:13px;opacity:.85;margin:2px 0 2px;text-shadow:0 0 10px rgba(255,209,102,.5);}
 
   .cd-title{margin-top:16px;font-size:13px;color:#b9c3ff;letter-spacing:3px;}
   .countdown{display:flex;gap:10px;justify-content:center;margin:12px 0 6px;}
   .cd-box{
     min-width:66px;padding:10px 6px 8px;border-radius:14px;
-    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+    background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,209,102,.05));
+    border:1px solid rgba(255,209,102,.4);
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    box-shadow:0 6px 22px rgba(0,0,0,.25);
+    box-shadow:0 6px 22px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.18),0 0 18px rgba(255,209,102,.12);
   }
-  .cd-num{display:block;font-size:34px;font-weight:800;color:#ffd166;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(255,209,102,.5);}
+  .cd-num{display:block;font-size:34px;font-weight:800;color:#ffd166;font-variant-numeric:tabular-nums;text-shadow:0 0 16px rgba(255,209,102,.6),0 0 2px rgba(255,255,255,.7);}
   .cd-box.pop .cd-num{animation:pop .28s;}
   @keyframes pop{0%{transform:scale(1);}45%{transform:scale(1.28);}100%{transform:scale(1);}}
   .cd-label{display:block;font-size:11px;color:#cfd6ff;letter-spacing:4px;margin-top:2px;}
@@ -66,14 +86,16 @@
   .wishbar input:focus{border-color:#ffd166;box-shadow:0 0 0 3px rgba(255,209,102,.25);}
   .wishbar button{
     padding:13px 22px;border-radius:999px;border:none;cursor:pointer;font-size:15px;font-weight:700;color:#5b2a00;
-    background:linear-gradient(135deg,#ffe9a8,#ffb84d);box-shadow:0 4px 16px rgba(255,180,80,.4);flex-shrink:0;
+    background:linear-gradient(135deg,#fff0c0,#ffd166 45%,#ffb84d);
+    box-shadow:0 4px 16px rgba(255,180,80,.4),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 4px rgba(180,110,20,.35);flex-shrink:0;
   }
   .wishbar button:active{transform:scale(.95);}
   .papers{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px;max-width:660px;}
   .paper{
-    position:relative;background:linear-gradient(160deg,#fff1d6,#ffd9d2);color:#7a1f1f;
+    position:relative;background:linear-gradient(160deg,#fff6e0,#ffe3d6);color:#7a1f1f;
     padding:11px 16px;border-radius:6px 14px 6px 14px;font-size:14px;max-width:230px;
-    box-shadow:0 5px 14px rgba(0,0,0,.3);animation:floatIn .5s;word-break:break-all;
+    border:1px solid rgba(200,150,90,.45);
+    box-shadow:0 5px 14px rgba(0,0,0,.3),inset 0 0 12px rgba(255,255,255,.5);animation:floatIn .5s;word-break:break-all;
   }
   @keyframes floatIn{from{opacity:0;transform:translateY(12px) scale(.92);}to{opacity:1;}}
   .paper .x{
@@ -83,31 +105,34 @@
   }
   .papers-hint{font-size:12px;color:#9aa5d6;margin-top:6px;}
   .music{
-    margin-top:26px;padding:10px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);cursor:pointer;
-    background:rgba(255,255,255,.08);color:#ffe9a8;font-size:14px;letter-spacing:2px;backdrop-filter:blur(6px);
+    margin-top:26px;padding:10px 20px;border-radius:999px;border:1px solid rgba(255,209,102,.45);cursor:pointer;
+    background:linear-gradient(180deg,rgba(255,209,102,.14),rgba(255,255,255,.06));color:#ffe9a8;font-size:14px;letter-spacing:2px;backdrop-filter:blur(6px);
+    box-shadow:0 4px 14px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.15);
   }
   .music:active{transform:scale(.95);}
   footer{position:relative;z-index:4;text-align:center;font-size:12px;color:#8892c8;padding:0 16px 26px;letter-spacing:1px;}
 
   /* 区块 */
   .section{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:26px;width:100%;}
-  .progress-track{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;width:min(420px,70vw);}
+  .progress-track{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;width:min(420px,70vw);border:1px solid rgba(255,209,102,.35);box-shadow:inset 0 1px 3px rgba(0,0,0,.4);}
   .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#ffd166,#ff7a59);border-radius:99px;transition:width .5s;}
   .progress-text{font-size:12px;color:#b9c3ff;letter-spacing:2px;}
   .zodiac{margin-top:14px;font-size:15px;color:#ffe9a8;letter-spacing:2px;}
   .zodiac .zodiac-note{font-size:11px;color:#8892c8;letter-spacing:0;}
 
   /* 抽签 */
-  .draw-btn{padding:14px 30px;border-radius:999px;border:1px solid rgba(255,200,120,.5);
-    background:linear-gradient(135deg,#b91d3a,#7a1030);color:#ffe9a8;font-size:17px;font-weight:700;
-    letter-spacing:2px;cursor:pointer;box-shadow:0 6px 20px rgba(185,29,58,.45);}
+  .draw-btn{padding:14px 30px;border-radius:999px;border:1px solid rgba(255,209,102,.6);
+    background:linear-gradient(135deg,#c92648,#8a1236 55%,#6a0c2a);color:#ffe9a8;font-size:17px;font-weight:700;
+    letter-spacing:2px;cursor:pointer;box-shadow:0 6px 20px rgba(185,29,58,.45),inset 0 1px 0 rgba(255,255,255,.25),inset 0 -3px 6px rgba(60,5,20,.45);}
   .draw-btn:active{transform:scale(.95);}
   .draw-btn.shaking{animation:shake .9s;}
   @keyframes shake{0%,100%{transform:rotate(0);}15%{transform:rotate(-8deg);}30%{transform:rotate(8deg);}
     45%{transform:rotate(-7deg);}60%{transform:rotate(7deg);}75%{transform:rotate(-4deg);}90%{transform:rotate(4deg);}}
   .fortune-card{opacity:0;transform:translateY(16px) scale(.94);transition:.45s;
-    background:rgba(60,20,60,.5);border:1px solid rgba(255,200,120,.35);border-radius:16px;
-    padding:16px 22px;max-width:min(480px,86vw);backdrop-filter:blur(8px);}
+    background:linear-gradient(180deg,rgba(90,32,70,.62),rgba(50,16,52,.55));
+    border:1px solid rgba(255,209,102,.5);border-radius:16px;
+    padding:18px 24px;max-width:min(480px,86vw);backdrop-filter:blur(8px);
+    box-shadow:0 12px 34px rgba(0,0,0,.4),inset 0 0 26px rgba(255,209,102,.08);}
   .fortune-card.show{opacity:1;transform:none;}
   .f-level{color:#ffd166;font-size:15px;letter-spacing:3px;margin-bottom:8px;}
   .f-text{font-size:22px;font-weight:800;color:#fff;margin-bottom:6px;}
@@ -138,9 +163,8 @@
 
   /* 信封开场 */
   .letter-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
-    background:radial-gradient(ellipse at 50% 30%,#3a1040 0%,#1a0b28 55%,#0b0716 100%);
-    transition:opacity .6s;}
-  .letter-overlay.gone{opacity:0;pointer-events:none;}
+    background:radial-gradient(ellipse at 50% 30%,#3a1040 0%,#1a0b28 55%,#0b0716 100%);}
+  .letter-overlay.gone{pointer-events:none;}
   .envelope{position:relative;width:min(76vw,300px);height:min(52vw,205px);cursor:pointer;}
   .env-back{position:absolute;inset:0;background:linear-gradient(180deg,#d43d5a,#b91d3a);border-radius:10px;
     box-shadow:0 14px 40px rgba(0,0,0,.45);}
@@ -155,23 +179,27 @@
     filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));}
   .env-hint{position:absolute;top:112%;left:50%;transform:translateX(-50%);white-space:nowrap;
     color:#ffe9a8;font-size:14px;letter-spacing:3px;}
-  .envelope.open{animation:envOut .55s forwards;}
-  .envelope.open .env-flap{transform:rotateX(178deg);}
-  @keyframes envOut{to{transform:translateY(34px) scale(.86);opacity:0;}}
-  .letter-paper{display:none;position:relative;width:min(86vw,520px);max-height:78vh;overflow-y:auto;
-    background:linear-gradient(180deg,#fdf6e3,#f7ecd2);color:#5b3a1e;border-radius:6px;
-    padding:26px 24px 20px;box-shadow:0 18px 60px rgba(0,0,0,.55);
-    font-family:"Kaiti SC","STKaiti","KaiTi","楷体",serif;line-height:1.95;font-size:16.5px;}
-  .letter-paper::before{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;
-    background:repeating-linear-gradient(180deg,transparent 0 30px,rgba(180,140,90,.22) 30px 31px);}
-  .letter-paper.show{display:block;animation:paperIn .7s ease-out;}
-  @keyframes paperIn{from{opacity:0;transform:translateY(40px) scale(.9);}to{opacity:1;transform:none;}}
+  .envelope.open{display:none;}
+  .letter-paper{display:none;position:relative;width:min(86vw,520px);max-height:80vh;overflow-y:auto;
+    background:linear-gradient(180deg,#fffbf2 0%,#f9efdb 55%,#f4e6c8 100%);
+    color:#5b3a1e;border-radius:8px;border:1px solid rgba(190,150,90,.55);
+    padding:28px 24px 22px;
+    box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.5),inset 0 0 46px rgba(190,150,90,.14);
+    font-family:"Kaiti SC","STKaiti","KaiTi","楷体",serif;line-height:1.9;font-size:15.5px;}
+  .letter-paper::before{content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;
+    background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(180,140,90,.18) 31px 32px);}
+  .letter-paper::after{content:"福";position:absolute;top:14px;right:16px;width:34px;height:34px;
+    display:flex;align-items:center;justify-content:center;font-size:17px;color:#ffe9a8;
+    background:radial-gradient(circle at 35% 30%,#e85b5b,#b71c2c 70%);border-radius:6px;
+    box-shadow:0 2px 6px rgba(0,0,0,.25);font-family:"STKaiti","KaiTi",serif;font-weight:700;}
+  .letter-paper.show{display:block;}
   .letter-paper p{margin:0 0 10px;}
   .letter-paper .lp-dear{font-weight:700;}
   .letter-paper .lp-sign{text-align:right;color:#8a5a2b;margin-top:14px;}
   #enter-btn{display:block;margin:16px auto 4px;padding:12px 28px;border:none;border-radius:999px;cursor:pointer;
-    background:linear-gradient(135deg,#ffe9a8,#ffb84d);color:#5b2a00;font-weight:700;font-size:15px;
-    letter-spacing:2px;font-family:inherit;box-shadow:0 6px 18px rgba(255,180,80,.45);}
+    background:linear-gradient(135deg,#fff0c0,#ffd166 45%,#ffb84d);color:#5b2a00;font-weight:700;font-size:15px;
+    letter-spacing:2px;font-family:inherit;
+    box-shadow:0 6px 18px rgba(255,180,80,.45),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 4px rgba(180,110,20,.4);}
   #enter-btn:active{transform:scale(.96);}
 </style>
 </head>
@@ -190,7 +218,6 @@
     <p>过去这一年，你可能焦虑过、迷茫过，觉得有些努力还没看到回报。没关系——那些咬着牙的日子，都在悄悄把你变成更好的人。</p>
     <p>新的一年，愿你不再被「来不及」三个字困住。种一棵树最好的时间是十年前，其次是现在。</p>
     <p>愿你的每一笔热爱、每一次认真，都算数。愿你不必活成别人期待的样子，而是成为自己看得起的人。</p>
-    <p>世界变得很快，AI 很厉害，但你的热爱、笨拙与真诚，永远无法被替代。</p>
     <p>慢慢来，比较快。</p>
     <p>新年快乐，万事胜意。</p>
     <p class="lp-sign">—— 一封来自 2027 的信</p>
@@ -207,6 +234,7 @@
   <div class="kicker">🎊 2026 → 2027 🎊</div>
   <h1>元旦快乐</h1>
   <div class="year">2027</div>
+  <div class="orn">✦ ✦ ✦</div>
   <div class="greet" id="greet">愿新的一年，烟花为你而燃</div>
 
   <div class="cd-title" id="cd-title">距离 2027 年 1 月 1 日 00:00</div>
@@ -221,7 +249,7 @@
     <div class="progress-track"><div class="progress-fill" id="p-fill"></div></div>
     <div class="progress-text" id="p-text">…</div>
   </div>
-  <div class="zodiac">🐴 丙午马年 <span style="color:#8892c8">→</span> 🐑 丁未羊年 <span class="zodiac-note">（2027-02-06 春节后）</span></div>
+  <div class="zodiac">✦ 🐴 丙午马年 <span style="color:#8892c8">→</span> 🐑 丁未羊年 <span class="zodiac-note">（2027-02-06 春节后）</span> ✦</div>
 
   <div class="section">
     <button class="draw-btn" id="draw-btn">🏮 抽一支新年签</button>
@@ -553,14 +581,11 @@
     if(opened)return;opened=true;
     envelope.classList.add('open');
     bgmStart();
-    setTimeout(function(){
-      paper.classList.add('show');
-    },260);
+    paper.classList.add('show');
   });
   function enterSite(){
-    overlay.classList.add('gone');
+    if(overlay.parentNode)overlay.parentNode.removeChild(overlay);
     bgmStart();
-    setTimeout(function(){if(overlay.parentNode)overlay.parentNode.removeChild(overlay);},700);
   }
   enterBtn.addEventListener('click',enterSite);
   paper.addEventListener('click',function(e){if(e.target===paper)enterSite();});
