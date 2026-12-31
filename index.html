@@ -97,8 +97,9 @@
 
   /* 弹幕 */
   .danmaku{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden;}
-  .dm{position:absolute;left:100%;white-space:nowrap;font-size:15px;font-weight:600;
-    text-shadow:0 2px 8px rgba(0,0,0,.5);animation:dmMove linear forwards;}
+  .dm{position:absolute;left:100%;white-space:nowrap;font-size:17px;font-weight:600;
+    text-shadow:0 2px 8px rgba(0,0,0,.5);background:rgba(0,0,0,.25);border-radius:999px;
+    padding:4px 14px;animation:dmMove linear forwards;}
   @keyframes dmMove{to{transform:translateX(-145vw);}}
 
   /* 区块 */
@@ -132,6 +133,35 @@
     background:linear-gradient(135deg,#ffe9a8,#ffb84d);color:#5b2a00;font-weight:700;font-size:14px;
     text-decoration:none;box-shadow:0 4px 14px rgba(255,180,80,.4);}
   .toolbar{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap;}
+
+  /* 旋转光晕 */
+  .halo{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(130vw,540px);
+    height:min(130vw,540px);border-radius:50%;pointer-events:none;filter:blur(26px);
+    background:conic-gradient(from 0deg,rgba(255,209,102,0),rgba(255,77,109,.4),rgba(122,231,255,0),rgba(199,125,255,.4),rgba(255,209,102,0));
+    animation:spin 9s linear infinite;}
+  @keyframes spin{to{transform:translateX(-50%) rotate(360deg);}}
+
+  /* 底部跑马灯字幕 */
+  .marquee{position:fixed;left:0;right:0;bottom:0;z-index:6;overflow:hidden;
+    background:linear-gradient(90deg,rgba(122,16,48,.8),rgba(185,29,58,.8),rgba(122,16,48,.8));
+    border-top:1px solid rgba(255,209,102,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
+  .marquee-track{display:inline-block;white-space:nowrap;padding:9px 0;font-size:14px;
+    color:#ffe9a8;letter-spacing:2px;animation:marquee 24s linear infinite;}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* 上升灯笼 */
+  .sky-lantern{position:fixed;bottom:-80px;width:26px;height:36px;z-index:6;pointer-events:none;
+    background:radial-gradient(circle at 35% 30%,#ffd9a0,#e63946 65%,#a9122c);
+    border-radius:50% 50% 46% 46%;box-shadow:0 0 22px rgba(255,140,90,.8);
+    animation:lanternUp 5s ease-out forwards;}
+  @keyframes lanternUp{0%{transform:translateY(0) scale(.7);opacity:0;}
+    8%{opacity:1;}50%{transform:translateY(-55vh) scale(1);}
+    100%{transform:translateY(-110vh) scale(.9);opacity:0;}}
+
+  /* 按钮呼吸光效 */
+  .wishbar button,.draw-btn{animation:btnPulse 2.2s ease-in-out infinite;}
+  @keyframes btnPulse{0%,100%{box-shadow:0 6px 20px rgba(255,180,80,.35);}
+    50%{box-shadow:0 6px 32px rgba(255,180,80,.75);}}
 </style>
 </head>
 <body>
@@ -142,6 +172,7 @@
 <div class="lantern right"><div class="cap"></div><div class="body"></div><div class="tassel"></div></div>
 
 <main>
+  <div class="halo"></div>
   <div class="kicker">🎊 2026 → 2027 🎊</div>
   <h1>元旦快乐</h1>
   <div class="year">2027</div>
@@ -179,10 +210,7 @@
 
   <div class="section">
     <div class="card-title">🎁 生成你的新年贺卡</div>
-    <div class="wishbar">
-      <input id="card-name" type="text" maxlength="12" placeholder="你的名字 / 昵称">
-      <button id="card-btn">生成贺卡</button>
-    </div>
+    <button class="music" id="card-btn">生成贺卡</button>
     <img id="card-preview" alt="贺卡预览" style="display:none">
     <a id="card-dl" download="新年贺卡2027.png" style="display:none">💾 保存图片</a>
   </div>
@@ -192,6 +220,8 @@
     <button class="music" id="sound">🔇 音效已关</button>
   </div>
 </main>
+
+<div class="marquee"><div class="marquee-track">🎉 新年快乐 🎉 2027 万事胜意 🎉 愿你眼里有光 脚下有路 🎉 平安喜乐 岁岁欢愉 🎉 愿你所愿 皆能如愿 🎉 前程似锦 未来可期 🎉 新年快乐 🎉 2027 万事胜意 🎉 愿你眼里有光 脚下有路 🎉 平安喜乐 岁岁欢愉 🎉 愿你所愿 皆能如愿 🎉 前程似锦 未来可期 🎉</div></div>
 
 <footer>愿你新的一年：平安喜乐，万事胜意 🧧 · 由 DeepSeek 制作</footer>
 
@@ -219,7 +249,7 @@
   addEventListener('resize',resize);resize();
 
   var PALETTE=['#ff4d6d','#ffd166','#fff3b0','#7ae7ff','#c77dff','#ff9e57','#9bff9b','#ff8fab'];
-  var parts=[],rockets=[];
+  var parts=[],rockets=[],sparkles=[];
   function explode(x,y){
     var c1=PALETTE[(Math.random()*PALETTE.length)|0],c2=PALETTE[(Math.random()*PALETTE.length)|0];
     var n=Math.round(rand(70,110));
@@ -241,6 +271,18 @@
       var s=stars[i],a=.3+.7*Math.abs(Math.sin(t*s.sp+s.ph));
       ctx.globalAlpha=a*.9;ctx.fillStyle='#eaf0ff';
       ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill();
+    }
+    if(sparkles.length<130&&Math.random()<.35){
+      sparkles.push({x:Math.random()*W,y:-6,vy:rand(.4,1.3),vx:rand(-.25,.25),r:rand(.8,2),ph:Math.random()*6.283});
+    }
+    ctx.fillStyle='#ffd9a0';
+    for(i=sparkles.length-1;i>=0;i--){
+      var sp2=sparkles[i];
+      sp2.y+=sp2.vy;sp2.x+=sp2.vx;sp2.ph+=.06;
+      if(sp2.y>H+8){sparkles.splice(i,1);continue;}
+      var al2=.25+.7*Math.abs(Math.sin(sp2.ph));
+      ctx.globalAlpha=al2;
+      ctx.beginPath();ctx.arc(sp2.x,sp2.y,sp2.r,0,6.283);ctx.fill();
     }
     ctx.globalCompositeOperation='lighter';
     for(i=rockets.length-1;i>=0;i--){
@@ -314,19 +356,19 @@
   });
 
   /* ---------- 祝福弹幕 ---------- */
-  var dmList=['新年快乐！','万事顺遂','恭喜发财','学业进步','考试全过','游戏连胜','平安喜乐','前程似锦','上岸成功','心想事成'];
+  var dmList=['🎉 新年快乐！','🎊 万事顺遂','🧧 恭喜发财','📚 学业进步','✅ 考试全过','🎮 游戏连胜','🍎 平安喜乐','🚀 前程似锦','🏆 上岸成功','✨ 心想事成','🎇 2027 冲鸭！','🏮 岁岁欢愉'];
   var dmBox=document.getElementById('danmaku');
   setInterval(function(){
     if(document.hidden)return;
-    while(dmBox.children.length>5)dmBox.removeChild(dmBox.firstChild);
+    while(dmBox.children.length>7)dmBox.removeChild(dmBox.firstChild);
     var d=document.createElement('div');d.className='dm';
     d.textContent=dmList[(Math.random()*dmList.length)|0];
     d.style.top=rand(8,70)+'%';
-    d.style.animationDuration=rand(6,11)+'s';
+    d.style.animationDuration=rand(7,12)+'s';
     d.style.color='hsl('+Math.floor(Math.random()*360)+',90%,75%)';
     dmBox.appendChild(d);
     setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},12000);
-  },2200);
+  },1500);
 
   /* ---------- 雪花 ---------- */
   var snow=document.getElementById('snow');
@@ -417,11 +459,11 @@
   };
 
   /* ---------- 新年贺卡 ---------- */
-  var nameIn=document.getElementById('card-name'),cardBtn=document.getElementById('card-btn'),
+  var cardBtn=document.getElementById('card-btn'),
       preview=document.getElementById('card-preview'),dl=document.getElementById('card-dl');
   var CARD_COLS=['#ff4d6d','#ffd166','#7ae7ff','#c77dff','#ff9e57','#9bff9b'];
   cardBtn.onclick=function(){
-    var nm=nameIn.value.trim()||'朋友';
+    var nm='2027 的你';
     var c=document.createElement('canvas');c.width=1080;c.height=1440;
     var x=c.getContext('2d');
     var g=x.createLinearGradient(0,0,0,1440);
@@ -493,6 +535,15 @@
     var v=wishIn.value.trim();if(!v)return;
     if(list.length>=24)list.pop();
     list.unshift(v);save();render();wishIn.value='';
+    var r=wishBtn.getBoundingClientRect();
+    explode(r.left+r.width/2,r.top);
+    riseLantern(rand(20,Math.max(40,W-20)));
+    ding();
+  }
+  function riseLantern(x){
+    var l=document.createElement('div');l.className='sky-lantern';l.style.left=x+'px';
+    document.body.appendChild(l);
+    setTimeout(function(){if(l.parentNode)l.parentNode.removeChild(l);},5200);
   }
   wishBtn.onclick=add;
   wishIn.addEventListener('keydown',function(e){if(e.key==='Enter')add();});
